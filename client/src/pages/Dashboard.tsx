@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -9,10 +9,10 @@ import RoomPills from "@/components/dashboard/RoomPills";
 import DeviceTile from "@/components/dashboard/DeviceTile";
 import ScheduleModal from "@/components/dashboard/ScheduleModal";
 import SceneConfirmDialog from "@/components/dashboard/SceneConfirmDialog";
-import { Power, Calendar, CheckCircle2, AlertCircle, RefreshCw } from "lucide-react";
+import { Power, Calendar, CheckCircle2, AlertCircle } from "lucide-react";
 import type { SceneType, ScheduleRepeat } from "@shared/schema";
 import {
-  useHomeState,
+  useLocalHomeState,
   useApplyScene,
   useToggleDevice,
   useSetTemperature,
@@ -20,16 +20,21 @@ import {
   useDeleteSchedule,
   useTurnAllOff,
   useSelectRoom,
-} from "@/hooks/useHomeState";
+} from "@/hooks/useLocalHomeState";
 import { getSceneActions } from "@/lib/smartHomeState";
 
 export default function Dashboard() {
   const [scheduleModalOpen, setScheduleModalOpen] = useState(false);
   const [sceneConfirmOpen, setSceneConfirmOpen] = useState(false);
   const [pendingScene, setPendingScene] = useState<SceneType | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
   const { toast } = useToast();
 
-  const { data: state, isLoading, isError, refetch } = useHomeState();
+  const { state } = useLocalHomeState();
+
+  useEffect(() => {
+    if (state) setIsLoading(false);
+  }, [state]);
   const applySceneMutation = useApplyScene();
   const toggleDeviceMutation = useToggleDevice();
   const setTemperatureMutation = useSetTemperature();
@@ -69,7 +74,7 @@ export default function Dashboard() {
     );
   }
 
-  if (isError || !state) {
+  if (!state) {
     return (
       <div className="min-h-screen bg-background" data-testid="page-dashboard-error">
         <DashboardHeader />
@@ -78,11 +83,11 @@ export default function Dashboard() {
             <AlertCircle className="w-12 h-12 mx-auto text-destructive" />
             <h2 className="text-xl font-semibold text-foreground">Unable to Load Dashboard</h2>
             <p className="text-muted-foreground">
-              There was a problem loading your home state. Please try again.
+              There was a problem loading your home state. Please refresh the page.
             </p>
-            <Button onClick={() => refetch()} className="gap-2">
-              <RefreshCw className="w-4 h-4" />
-              Retry
+            <Button onClick={() => window.location.reload()} className="gap-2">
+              <AlertCircle className="w-4 h-4" />
+              Refresh
             </Button>
           </Card>
         </main>
@@ -111,13 +116,6 @@ export default function Dashboard() {
         setSceneConfirmOpen(false);
         setPendingScene(null);
       },
-      onError: () => {
-        toast({
-          title: "Failed to apply scene",
-          description: "Please try again",
-          variant: "destructive",
-        });
-      },
     });
   };
 
@@ -129,17 +127,9 @@ export default function Dashboard() {
     toggleDeviceMutation.mutate(
       { room: state.activeRoom, device: deviceName },
       {
-        onSuccess: (newState) => {
-          const device = newState.rooms[state.activeRoom].devices[deviceName];
+        onSuccess: () => {
           toast({
-            title: `${deviceName} ${device.on ? 'turned on' : 'turned off'}`,
-          });
-        },
-        onError: () => {
-          toast({
-            title: "Failed to toggle device",
-            description: "Please try again",
-            variant: "destructive",
+            title: `${deviceName} toggled`,
           });
         },
       }
@@ -162,13 +152,6 @@ export default function Dashboard() {
           description: "All non-essential devices have been switched off",
         });
       },
-      onError: () => {
-        toast({
-          title: "Failed to turn off devices",
-          description: "Please try again",
-          variant: "destructive",
-        });
-      },
     });
   };
 
@@ -182,13 +165,6 @@ export default function Dashboard() {
             description: `Device will activate at ${time}`,
           });
         },
-        onError: () => {
-          toast({
-            title: "Failed to save schedule",
-            description: "Please try again",
-            variant: "destructive",
-          });
-        },
       }
     );
   };
@@ -198,13 +174,6 @@ export default function Dashboard() {
       onSuccess: () => {
         toast({
           title: "Schedule deleted",
-        });
-      },
-      onError: () => {
-        toast({
-          title: "Failed to delete schedule",
-          description: "Please try again",
-          variant: "destructive",
         });
       },
     });

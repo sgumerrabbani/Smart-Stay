@@ -10,7 +10,7 @@ export default function Footer() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
-  const handleSubscribe = async (e: React.FormEvent) => {
+  const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!email || !email.includes("@")) {
@@ -25,30 +25,28 @@ export default function Footer() {
     setIsSubmitting(true);
     
     try {
-      const response = await fetch("/api/newsletter", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-
-      if (response.ok) {
+      const subscriptions = JSON.parse(localStorage.getItem("smartstay_newsletter") || "[]");
+      
+      if (subscriptions.includes(email)) {
+        toast({
+          title: "Already subscribed",
+          description: "This email is already on our newsletter list",
+          variant: "destructive",
+        });
+      } else {
+        subscriptions.push(email);
+        localStorage.setItem("smartstay_newsletter", JSON.stringify(subscriptions));
+        
         toast({
           title: "Subscribed!",
           description: "Thank you for subscribing to our newsletter",
         });
         setEmail("");
-      } else {
-        const errorData = await response.json().catch(() => ({}));
-        toast({
-          title: "Subscription failed",
-          description: errorData.error || "Please try again later",
-          variant: "destructive",
-        });
       }
     } catch (error) {
       toast({
-        title: "Connection error",
-        description: "Unable to subscribe. Please check your connection and try again.",
+        title: "Error",
+        description: "Unable to subscribe. Please try again.",
         variant: "destructive",
       });
     } finally {
