@@ -1,0 +1,8 @@
+{
+  "name": "smartstay",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}

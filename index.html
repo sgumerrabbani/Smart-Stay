@@ -22,6 +22,7 @@
             --muted: #f5f5f5;
             --success: #10b981;
             --danger: #ef4444;
+            --icon-light: #e3f2fd;
         }
 
         body {
@@ -124,71 +125,243 @@
             font-size: 12px;
         }
 
-        /* Landing Page */
+        /* Hero */
         .hero {
             background: linear-gradient(180deg, #f0f4f8 0%, #ffffff 100%);
             padding: 80px 20px;
-            text-align: center;
         }
 
-        .hero h1 {
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
             font-size: 48px;
             margin-bottom: 16px;
             color: var(--text);
+            line-height: 1.2;
         }
 
-        .hero p {
-            font-size: 18px;
+        .hero-content p {
+            font-size: 16px;
             color: var(--text-light);
-            max-width: 600px;
-            margin: 0 auto 32px;
+            margin-bottom: 32px;
         }
 
         .hero-buttons {
             display: flex;
             gap: 16px;
-            justify-content: center;
-            margin-bottom: 48px;
+            flex-wrap: wrap;
         }
 
+        .hero-image {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Features */
         .features {
             padding: 80px 20px;
-            background: var(--background);
+            background: white;
         }
 
-        .features h2 {
-            font-size: 32px;
+        .features-header {
             text-align: center;
             margin-bottom: 48px;
         }
 
+        .features-header h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .features-header p {
+            font-size: 16px;
+            color: var(--text-light);
+        }
+
         .feature-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 24px;
             margin-bottom: 48px;
         }
 
         .feature-card {
             background: var(--card);
-            padding: 24px;
+            padding: 32px 24px;
             border-radius: 8px;
             border: 1px solid var(--border);
+            text-align: center;
         }
 
         .feature-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            background: var(--icon-light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 32px;
-            margin-bottom: 16px;
         }
 
         .feature-card h3 {
             margin-bottom: 12px;
             font-size: 18px;
+            font-weight: 600;
         }
 
         .feature-card p {
             color: var(--text-light);
             font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Trusted By */
+        .trusted-by {
+            background: var(--background);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .trusted-by-label {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        .trusted-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+
+        .trusted-logo {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .testimonials-header h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .testimonials-header p {
+            font-size: 16px;
+            color: var(--text-light);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .testimonial-card {
+            background: var(--background);
+            padding: 32px 24px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .testimonial-quote {
+            font-size: 15px;
+            color: var(--text);
+            margin-bottom: 20px;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .author-info {
+            text-align: left;
+        }
+
+        .author-name {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .author-title {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 36px;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .cta p {
+            font-size: 18px;
+            margin-bottom: 32px;
+            opacity: 0.9;
+        }
+
+        .cta .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .cta .btn-primary:hover {
+            background: var(--muted);
         }
 
         /* Newsletter */
@@ -202,6 +375,7 @@
 
         .newsletter h3 {
             margin-bottom: 16px;
+            font-weight: 600;
         }
 
         .newsletter-form {
@@ -509,7 +683,7 @@
             padding: 4px 8px;
         }
 
-        /* Alert/Toast */
+        /* Toast */
         .toast {
             position: fixed;
             bottom: 20px;
@@ -555,28 +729,29 @@
 
         /* Footer */
         footer {
-            background: #0f1724;
+            background: #1a1a2e;
             color: white;
-            padding: 40px 20px;
-            margin-top: 80px;
+            padding: 60px 20px 20px;
         }
 
         footer .container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 32px;
+            gap: 40px;
+            margin-bottom: 40px;
         }
 
         footer h4 {
-            margin-bottom: 16px;
+            margin-bottom: 20px;
             font-size: 16px;
+            font-weight: 600;
         }
 
         footer a, footer button {
             display: block;
             color: #999;
             text-decoration: none;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
             cursor: pointer;
             border: none;
             background: none;
@@ -589,21 +764,51 @@
             color: white;
         }
 
-        .footer-logo {
-            color: var(--primary);
-            font-size: 20px;
-            font-weight: bold;
-            margin-bottom: 8px;
+        .footer-section-title {
+            font-weight: 600;
+            margin-bottom: 4px;
         }
 
-        .footer-tagline {
+        .footer-description {
+            font-size: 13px;
             color: #999;
-            font-size: 14px;
-            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .footer-newsletter {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .footer-newsletter input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #333;
+            border-radius: 4px;
+            font-size: 13px;
+            background: rgba(255,255,255,0.05);
+            color: white;
+        }
+
+        .footer-newsletter input::placeholder {
+            color: #666;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 13px;
+            color: #999;
         }
 
         @media (max-width: 768px) {
-            .hero h1 {
+            .hero .container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
                 font-size: 32px;
             }
 
@@ -622,6 +827,10 @@
             .room-tabs {
                 overflow-x: auto;
             }
+
+            .trusted-logos {
+                gap: 24px;
+            }
         }
     </style>
 </head>
@@ -632,7 +841,7 @@
             <div class="logo" onclick="goToLanding()">SmartStay</div>
             <ul>
                 <li><a href="#features">Features</a></li>
-                <li><a href="#newsletter">Newsletter</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
                 <li id="nav-dashboard" style="display:none;"><button onclick="showDashboard()">Dashboard</button></li>
                 <li><button class="btn btn-primary" onclick="showDashboard()">Get Started</button></li>
             </ul>
@@ -644,11 +853,16 @@
         <!-- Hero -->
         <section class="hero">
             <div class="container">
-                <h1>Control Your Home. Effortlessly.</h1>
-                <p>Transform your living space into an intelligent environment. Manage lighting, temperature, security, and more—all from a single dashboard.</p>
-                <div class="hero-buttons">
-                    <button class="btn btn-primary" onclick="showDashboard()">Get Started</button>
-                    <button class="btn btn-outline" onclick="showDashboard()">Try Demo</button>
+                <div class="hero-content">
+                    <h1>Control Your Home. Effortlessly.</h1>
+                    <p>Transform your living space into an intelligent environment. Manage lighting, temperature, security, and more—all from a single dashboard.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="showDashboard()">Get Started</button>
+                        <button class="btn btn-outline" onclick="showDashboard()">Try Demo</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23f0f4f8' width='400' height='300'/%3E%3Crect fill='%231E88E5' x='50' y='50' width='300' height='200' rx='12'/%3E%3Ccircle fill='%23fff' cx='150' cy='100' r='20'/%3E%3Ccircle fill='%2310b981' cx='150' cy='100' r='15'/%3E%3Crect fill='%23fff' x='80' y='160' width='60' height='40' rx='4'/%3E%3Ctext x='110' y='185' font-size='24' text-anchor='middle' fill='%231E88E5'%3E72°F%3C/text%3E%3C/svg%3E" alt="SmartStay Dashboard">
                 </div>
             </div>
         </section>
@@ -656,34 +870,110 @@
         <!-- Features -->
         <section id="features" class="features">
             <div class="container">
-                <h2>Everything You Need, Simplified</h2>
+                <div class="features-header">
+                    <h2>Everything You Need, Simplified</h2>
+                    <p>Experience seamless control with features designed for the modern home</p>
+                </div>
                 <div class="feature-grid">
                     <div class="feature-card">
-                        <div class="feature-icon">🏠</div>
+                        <div class="feature-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 2L4 8V14C4 23.33 16 30 16 30S28 23.33 28 14V8L16 2Z" fill="currentColor" opacity="0.7"/>
+                                <circle cx="12" cy="16" r="2" fill="currentColor"/>
+                                <circle cx="16" cy="12" r="2" fill="currentColor"/>
+                                <circle cx="20" cy="16" r="2" fill="currentColor"/>
+                                <circle cx="16" cy="20" r="2" fill="currentColor"/>
+                            </svg>
+                        </div>
                         <h3>Room-based Control</h3>
-                        <p>Manage lights, climate, and appliances in every room with precision.</p>
+                        <p>Manage lights, climate, and appliances in every room with precision control</p>
                     </div>
                     <div class="feature-card">
-                        <div class="feature-icon">⚡</div>
+                        <div class="feature-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 2C8.27 2 2 8.27 2 16C2 23.73 8.27 30 16 30C23.73 30 30 23.73 30 16C30 8.27 23.73 2 16 2Z" fill="currentColor" opacity="0.7"/>
+                                <path d="M16 8V16H22" stroke="white" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
                         <h3>Smart Scenes</h3>
-                        <p>One tap activates your perfect environment with Home, Away, or Night mode.</p>
+                        <p>One tap activates your perfect environment with Home, Away, or Night mode</p>
                     </div>
                     <div class="feature-card">
-                        <div class="feature-icon">📅</div>
+                        <div class="feature-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="4" y="4" width="24" height="24" rx="2" fill="currentColor" opacity="0.7"/>
+                                <rect x="6" y="6" width="20" height="12" rx="1" fill="white" opacity="0.3"/>
+                                <line x1="6" y1="22" x2="26" y2="22" stroke="white" stroke-width="1.5"/>
+                            </svg>
+                        </div>
                         <h3>Energy Friendly Scheduling</h3>
-                        <p>Automate your daily routine and reduce energy costs with smart schedules.</p>
+                        <p>Automate your daily routine and reduce energy costs with smart schedules</p>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <!-- Newsletter -->
-                <div id="newsletter" class="newsletter">
-                    <h3>Stay Updated</h3>
-                    <p>Subscribe to our newsletter for tips and updates</p>
-                    <form class="newsletter-form" onsubmit="handleNewsletter(event)">
-                        <input type="email" placeholder="Your email" required>
-                        <button type="submit" class="btn btn-primary">Subscribe</button>
-                    </form>
+        <!-- Trusted By -->
+        <section class="trusted-by">
+            <div class="container">
+                <div class="trusted-by-label">TRUSTED BY LEADING BRANDS</div>
+                <div class="trusted-logos">
+                    <div class="trusted-logo">TechCorp</div>
+                    <div class="trusted-logo">SmartHome Inc</div>
+                    <div class="trusted-logo">Connected Living</div>
+                    <div class="trusted-logo">IoT Solutions</div>
                 </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section id="testimonials" class="testimonials">
+            <div class="container">
+                <div class="testimonials-header">
+                    <h2>What Our Users Say</h2>
+                    <p>Real experiences from real people</p>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"Thanks for making home automation simple! It took us 5 mins to setup, lights in and now I can control everything from my phone"</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">SC</div>
+                            <div class="author-info">
+                                <div class="author-name">Sarah Chen</div>
+                                <div class="author-title">Homeowner</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"The dashboard views let energy bill by 20%. I can see exactly when and appliances are using the most power and adjust accordingly"</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">MT</div>
+                            <div class="author-info">
+                                <div class="author-name">Michael Torres</div>
+                                <div class="author-title">Real Estate Manager</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"The daily schedule has made my mornings so easy. I wake up to the perfect temperature and lighting without doing anything. Brilliant!"</div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">ER</div>
+                            <div class="author-info">
+                                <div class="author-name">Emily Rodriguez</div>
+                                <div class="author-title">Tech Enthusiast</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta">
+            <div class="container">
+                <h2>Take Control of Your Home Today</h2>
+                <p>Join thousands of homeowners who've transformed their living space</p>
+                <button class="btn btn-primary" onclick="showDashboard()">Get Started Free</button>
             </div>
         </section>
     </div>
@@ -766,8 +1056,8 @@
     <footer>
         <div class="container">
             <div>
-                <div class="footer-logo">SmartStay</div>
-                <div class="footer-tagline">Intelligent home automation for modern living.</div>
+                <div class="footer-section-title">SmartStay</div>
+                <div class="footer-description">Intelligent home automation for modern living. Control your home effortlessly.</div>
             </div>
             <div>
                 <h4>Quick Links</h4>
@@ -777,8 +1067,15 @@
             </div>
             <div>
                 <h4>Stay Connected</h4>
-                <p style="font-size: 14px; color: #999;">Join our community for smart home tips and updates.</p>
+                <p style="font-size: 14px; color: #999; margin-bottom: 12px;">Subscribe to our newsletter for smart home tips and updates.</p>
+                <div class="footer-newsletter">
+                    <input type="email" placeholder="Your email" id="footerEmail">
+                    <button class="btn btn-primary btn-sm" onclick="handleFooterNewsletter()">Subscribe</button>
+                </div>
             </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SmartStay. All rights reserved. | <a href="#" style="color: #999;">Privacy Policy</a> | <a href="#" style="color: #999;">Terms of Service</a></p>
         </div>
     </footer>
 
@@ -869,7 +1166,20 @@
         function handleNewsletter(e) {
             e.preventDefault();
             const email = e.target.querySelector('input[type="email"]').value;
-            
+            saveNewsletterEmail(email, e.target);
+        }
+
+        function handleFooterNewsletter() {
+            const email = document.getElementById('footerEmail').value;
+            if (!email) {
+                showToast('Error', 'Please enter an email', 'error');
+                return;
+            }
+            saveNewsletterEmail(email, document.getElementById('footerEmail').parentElement);
+            document.getElementById('footerEmail').value = '';
+        }
+
+        function saveNewsletterEmail(email, form) {
             try {
                 let subs = JSON.parse(localStorage.getItem(NEWSLETTER_KEY) || '[]');
                 if (subs.includes(email)) {
@@ -878,7 +1188,6 @@
                     subs.push(email);
                     localStorage.setItem(NEWSLETTER_KEY, JSON.stringify(subs));
                     showToast('Subscribed!', 'Thank you for subscribing');
-                    e.target.reset();
                 }
             } catch (err) {
                 showToast('Error', 'Unable to subscribe', 'error');
